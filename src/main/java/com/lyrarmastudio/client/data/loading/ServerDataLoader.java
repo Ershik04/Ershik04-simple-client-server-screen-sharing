@@ -21,7 +21,6 @@ public class ServerDataLoader extends UpdateableObject implements DataLoader {
         } else {
             this.dataProviderAddress = dataProviderAddress;
         }
-        System.out.println(this.dataProviderAddress + " " + !mode.equals("out"));
     }
 
     @Override

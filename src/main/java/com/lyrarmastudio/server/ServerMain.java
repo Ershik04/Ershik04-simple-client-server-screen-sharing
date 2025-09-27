@@ -1,6 +1,7 @@
 package com.lyrarmastudio.server;
 
 import java.io.*;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.InetSocketAddress;
@@ -30,7 +31,7 @@ public class ServerMain {
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
-                String clientMsg = "Client connected: " + clientSocket.getInetAddress();
+                String clientMsg = "Client connected: " + getClientAddress(clientSocket);
                 System.out.println(clientMsg);
 
                 new Thread(() -> {
@@ -115,7 +116,7 @@ public class ServerMain {
         byte[] imageData = new byte[fileSize];
         dis.readFully(imageData);
 
-        String host = clientSocket.getInetAddress() != null ? clientSocket.getInetAddress().getHostAddress() : "unknown";
+        String host = getClientAddress(clientSocket);
         String latestName = SAVE_DIR + File.separator + host + "_screenshot.png";
         try (FileOutputStream fos2 = new FileOutputStream(latestName)) {
             System.out.println("Saved latest: " + latestName);
@@ -125,5 +126,11 @@ public class ServerMain {
         System.out.println("Bytes received: " + fileSize);
         dos.writeUTF("OK");
         dos.flush();
+    }
+
+    //
+    public static String getClientAddress(Socket clientSocket){
+        var ip = clientSocket.getLocalAddress().toString();
+        return ip.startsWith("/") ? ip.substring(1) : ip;
     }
 }
